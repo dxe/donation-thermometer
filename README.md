@@ -21,7 +21,41 @@ After building, copy the `dist` files into the
 Then you can embed it on any website like this:
 
 ```html
-<link href="https://dxe-static.s3.amazonaws.com/donation-thermometer/index.css" rel="stylesheet" />
-<div class="dxe-donation-thermometer" data-start-date="2022-09-21" data-goal="25000"></div>
+<link
+  href="https://dxe-static.s3.amazonaws.com/donation-thermometer/index.css"
+  rel="stylesheet"
+/>
+<div
+  class="dxe-donation-thermometer"
+  data-start-date="2022-09-21"
+  data-goal="25000"
+></div>
 <script src="https://dxe-static.s3.amazonaws.com/donation-thermometer/index.js"></script>
 ```
+
+## Using it from a React app
+
+The data and goal logic in `src/lib` is also a package, for React apps that
+render their own thermometer. It is TypeScript source with no build step, so
+install it from GitHub, pinned to a commit, and let the app's bundler compile
+it. That needs a bundler that transpiles TypeScript from `node_modules` (Vite,
+Bun and Parcel do; Next.js needs `transpilePackages: ["donation-thermometer"]`)
+and a `tsconfig` with `moduleResolution: "bundler"`, because the source imports
+its siblings without file extensions.
+
+```sh
+pnpm add github:dxe/donation-thermometer#<commit>
+```
+
+(`bun add` takes the same argument.)
+
+```ts
+import { fetchDonationData, getNextGoal, formatUSD } from "donation-thermometer";
+```
+
+To try local changes in an app before pushing, run
+`pnpm link ../donation-thermometer` in the app (with bun: `bun link` here, then
+`bun link donation-thermometer` in the app).
+
+Everything the embed needs is a dev dependency (Parcel bundles it), so
+installing the package pulls in nothing else.
