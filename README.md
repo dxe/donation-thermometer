@@ -1,18 +1,17 @@
 # Donation thermometer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An embeddable donation thermometer: a small React widget, bundled with
+[Parcel](https://parceljs.org/), that fills every `.dxe-donation-thermometer`
+element on the page.
 
 ### `pnpm dev`
 
-Runs the app in the development mode.
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.
-You will also see any lint errors in the console.
+Serves `dev/index.html`, a page with sample embeds, at
+[http://localhost:1234](http://localhost:1234), reloading as you edit.
 
 ### `pnpm build:parcel`
 
-Builds the app using parcel.
+Builds the embed into `dist` (`index.js` and `index.css`).
 
 ## Usage
 
