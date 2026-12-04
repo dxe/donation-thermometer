@@ -1,9 +1,9 @@
 import { useQuery } from "react-query";
 import React, { useMemo } from "react";
-import { formatUSD } from "../utils/format";
+import { formatUSD } from "../lib/format";
 import classNames from "classnames";
-import { fetchDonationData } from "../api/donations";
-import { getNextGoal } from "../utils/calculate-goal";
+import { fetchDonationData } from "../lib/donations";
+import { getNextGoal } from "../lib/calculate-goal";
 
 const queryOptions = {
   // Refetch every minute.

@@ -2,20 +2,26 @@
   "name": "donation-thermometer",
   "version": "0.0.1",
   "private": true,
-  "dependencies": {
-    "classnames": "^2.3.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-query": "^3.39.2"
+  "description": "DxE donation thermometer: an embeddable widget, plus the logic as a package for React apps.",
+  "exports": {
+    ".": "./src/lib/index.ts"
   },
+  "files": [
+    "src/lib",
+    "!src/lib/*.test.ts"
+  ],
   "devDependencies": {
     "@types/node": "^16.11.60",
     "@types/react": "^18.0.21",
     "@types/react-dom": "^18.0.6",
     "autoprefixer": "^10.4.12",
+    "classnames": "^2.3.2",
     "parcel": "^2.7.0",
     "postcss": "^8.4.16",
     "prettier": "^2.7.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-query": "^3.39.2",
     "tailwindcss": "^3.1.8",
     "typescript": "^7.0.2"
   },
