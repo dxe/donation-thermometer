@@ -9,6 +9,13 @@ element on the page.
 Serves `dev/index.html`, a page with sample embeds, at
 [http://localhost:1234](http://localhost:1234), reloading as you edit.
 
+### `pnpm test`
+
+Runs the `src/lib` unit tests with Node's built-in test runner, using the
+Node version in `.nvmrc` (any release that runs TypeScript directly will do,
+which is why the tests import with `.ts` extensions). `pnpm typecheck`
+type-checks everything, tests included.
+
 ### `pnpm build:parcel`
 
 Builds the embed into `dist` (`index.js` and `index.css`).
@@ -49,9 +56,17 @@ pnpm add github:dxe/donation-thermometer#<commit>
 
 (`bun add` takes the same argument.)
 
-```ts
-import { fetchDonationData, getNextGoal, formatUSD } from "donation-thermometer";
+```tsx
+import { formatUSD, useThermometer } from "donation-thermometer";
+
+const t = useThermometer({ startDate: "2026-12-01", goal: 0, offset: 0 });
+// t.status: "loading" | "ready" (raised, goal, percent, count) | "failed"
 ```
+
+`useThermometer` fetches after mount and refreshes every minute; the markup is
+yours. The plain functions it uses (`fetchDonationData`, `calculateProgress`,
+`getNextGoal`, …) are exported too. The embed in `src/components` uses the same
+hook.
 
 To try local changes in an app before pushing, run
 `pnpm link ../donation-thermometer` in the app (with bun: `bun link` here, then
