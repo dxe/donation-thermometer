@@ -7,14 +7,11 @@ const THRESHOLD = 1000;
  * $10k that is more than $1k away.
  */
 export const getNextGoal = (amt: number) => {
-  if (amt < MIN_GOAL - THRESHOLD) {
+  if (!Number.isFinite(amt) || amt < MIN_GOAL - THRESHOLD) {
     return MIN_GOAL;
   }
-  for (let goal = MIN_GOAL; ; goal += INCREMENT) {
-    if (goal - amt > THRESHOLD) {
-      return goal;
-    }
-  }
+  const steps = Math.floor((amt - (MIN_GOAL - THRESHOLD)) / INCREMENT) + 1;
+  return MIN_GOAL + steps * INCREMENT;
 };
 
 export type GoalOptions = {
@@ -36,7 +33,12 @@ export const calculateProgress = (
   amount: number,
   { goal, offset }: GoalOptions
 ): Progress => {
-  const raised = Math.max(0, amount - offset);
+  // Non-numeric input (e.g. data-offset="") counts as 0.
+  const raised = Math.max(
+    0,
+    (Number.isFinite(amount) ? amount : 0) -
+      (Number.isFinite(offset) ? offset : 0)
+  );
   const target = goal > 0 ? goal : getNextGoal(raised);
   return {
     raised,
